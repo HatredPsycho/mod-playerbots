@@ -726,6 +726,7 @@ public:
     bool coaLiveMaintenanceSpread;  // AiPlayerbot.CoaLive.MaintenanceSpread: level-up maintenance a step a second
     bool coaLiveTrainerDedup;  // AiPlayerbot.CoaLive.TrainerDedup: each trainer's spell list walked once a round
     uint32 coaLiveTalentsPerUpdate;  // AiPlayerbot.CoaLive.TalentsPerUpdate (0: all CoA talents at once)
+    bool coaLiveFarMapsAllow;  // AiPlayerbot.CoaLive.FarMaps.Allow: random bots on maps 530 and 571 (CoaFarMapRules.h)
     bool coaLiveNightBankEnable;  // AiPlayerbot.CoaLive.NightBank.Enable (playerbots_coa_night_lines)
     bool coaLiveDebugIgnoreRealPlayer;  // AiPlayerbot.CoaLive.Debug.IgnoreRealPlayer (hidden test key, bench only)
     bool coaLiveCityEnable;  // AiPlayerbot.CoaLive.City.Enable (L2 City Life)
@@ -776,6 +777,28 @@ public:
     uint32 coaLiveCitySquareMaxBots = 3;   // AiPlayerbot.CoaLive.City.SquareMaxBots: at most this many on one (1 to 3)
     uint32 coaLivePvpStatsKeepDays = 30;  // AiPlayerbot.CoaLive.PvpStatsKeepDays: battleground stats kept (0: never purged)
     bool coaLfgRolePriority = true;  // AiPlayerbot.CoaLfgRolePriority: a bot of the missing role queues first (3.2.1)
+    uint32 coaLiveStrandedMinutes = 10;  // AiPlayerbot.CoaLive.StrandedMinutes: a stranded random bot freed (3.3.1)
+    bool coaLiveLootNeedRecipe = true;  // AiPlayerbot.CoaLive.LootNeedRecipe: Need on a recipe it can learn (3.3.1)
+    bool coaLiveInviteFinderLevel = true;  // AiPlayerbot.CoaLive.InviteFinderLevel: an invited bot fits the Dungeon Finder (3.3.2)
+    // CoA Mind, the game side (IA MIND+ L2, 3.4, CoA SquidBot): under AiPlayerbot.CoaMind.Enable (0 by default)
+    bool coaMindGuild = true;           // AiPlayerbot.CoaMind.Guild: guild lines too (3.5)
+    bool coaMindGroup = true;           // AiPlayerbot.CoaMind.Group: party lines and a targeted /say, not only whispers
+    bool coaMindIncludeAlts = true;     // AiPlayerbot.CoaMind.IncludeAlts: the player's own alts talk too (3.5)
+    bool coaMindHold = true;            // AiPlayerbot.CoaMind.Hold: the bot stands and faces its player while they talk
+    bool coaMindActions = true;         // AiPlayerbot.CoaMind.Actions: invite, follow, wait, checked by the code
+    bool coaMindEvents = true;          // AiPlayerbot.CoaMind.Events: moments lived together, noted by the code
+    uint32 coaMindFloorSeconds = 60;    // AiPlayerbot.CoaMind.FloorSeconds: the bot that answered keeps the floor
+    uint32 coaMindHoldSeconds = 60;     // AiPlayerbot.CoaMind.HoldSeconds: after the last line
+    uint32 coaMindRaidRepliesMin = 2;    // AiPlayerbot.CoaMind.RaidRepliesMin: bots surely answering it (3.4.2)
+    uint32 coaMindRaidRepliesMax = 3;    // AiPlayerbot.CoaMind.RaidRepliesMax: bots answering one raid/bg line
+    uint32 coaMindPartyPaceSeconds = 3;   // AiPlayerbot.CoaMind.PartyPaceSeconds: one model answer per player
+    bool coaMindChannels = true;            // AiPlayerbot.CoaMind.Channels: one bot answers in Zone, General, LFG
+    uint32 coaMindChannelPerMinute = 6;     // AiPlayerbot.CoaMind.ChannelPerMinute: channel answers to Ollama
+    uint32 coaMindChannelPlayerSeconds = 20;  // AiPlayerbot.CoaMind.ChannelPlayerSeconds: per player
+    uint32 coaMindChannelBotSeconds = 60;   // AiPlayerbot.CoaMind.ChannelBotSeconds: per bot
+    bool coaLiveQuestFollowNotice = true;  // AiPlayerbot.CoaLive.QuestFollowNotice: a group bot says why it skips a quest (3.3.2)
+    bool coaLiveQuestAreaTriggers = true;  // AiPlayerbot.CoaLive.QuestAreaTriggers: a random bot fires its quest's area trigger
+    bool coaLivePetRevive = true;          // AiPlayerbot.CoaLive.PetRevive: a bot raises its dead pet (Call From The Shadows)
     // ---- end of CoA Live ----
 
     // ---- CoA World (LoadCoaWorldConfig, CoaWorldConfig.cpp) ----
@@ -791,6 +814,20 @@ public:
     // New rpg bots sell at vendors (Economy/Rpg/CoaRpgTrade): on/off, and the bag fill (%) that sends them there.
     bool coaEconomyRpgSellEnable = false;
     uint32 coaEconomyRpgSellBagPercent = 70;
+    // 3.4.6 (Economy/Upkeep): random bots pay for the module's repairs (with a safety net), and the share
+    // of consumables the factory gives them (100 = all).
+    bool coaEconomyBotRepairsPaid = true;
+    uint32 coaEconomyBotRepairsFreeBelowLevel = 20;
+    uint32 coaEconomyBotRepairsReservePerLevel = 1000;
+    uint32 coaEconomyFactoryConsumablePercent = 50;
+    // 3.4.6 (Economy/Upkeep): what a vendor pays a random bot for its equipment (100 = all), and the
+    // luxury mounts rich random bots buy.
+    uint32 coaEconomyVendorEquipmentPercent = 100;
+    bool coaEconomyLuxuryMountsEnable = false;
+    uint32 coaEconomyLuxuryMountsMinLevel = 40;
+    uint32 coaEconomyLuxuryMountsReserveCopper = 500000;
+    uint32 coaEconomyLuxuryMountsReservePerLevel = 10000;
+    uint32 coaEconomyLuxuryMountsSurplusPercent = 50;
     // ---- end of CoA Economy ----
 
     // ---- CoA Combat (LoadCoaCombatConfig, CoaCombatConfig.cpp) ----

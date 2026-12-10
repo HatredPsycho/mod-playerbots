@@ -30,6 +30,8 @@
 #include <vector>
 
 class Player;
+class Quest;
+struct QuestStatusData;
 
 namespace CoaWorld
 {
@@ -158,8 +160,27 @@ void CoaWorldLevelingFilter(Player* bot, std::vector<WorldLocation>& locs);
 // walks into the Barrens' level 20 packs. Off (Leveling.AreaGuard 0), or a subzone without a level: false.
 bool CoaWorldAreaTooHigh(Player* bot, uint32 mapId, float x, float y, float z);
 
+// For NewRpgBaseAction::GetQuestPOIPosAndObjectiveIdx (AiPlayerbot.CoaWorld.QuestTriggers): the places of the area
+// triggers that give an objective of this quest still to do, near the bot; their objective then goes there instead of
+// its POI. within: how near the centre the bot walks. objectiveIdx: the creature objective, or the exploration.
+struct CoaWorldTriggerPoi
+{
+    float x, y, z, within;
+    int32 objectiveIdx;
+};
+void CoaWorldQuestTriggerPois(Player* bot, Quest const* quest, QuestStatusData const& status,
+                              std::vector<CoaWorldTriggerPoi>& out);
+// The objective index of an exploration given by a trigger (done when the quest is explored).
+bool CoaWorldQuestExploreObjective(int32 objectiveIdx);
+
 // For RandomPlayerbotMgr::AddRandomBots: the accounts with a character in a real player's zone go first
 // (AiPlayerbot.CoaWorld.Density). Off: returns at once.
 void CoaWorldDensityOrderAccounts(std::vector<uint32>& accounts);
+
+// For RandomPlayerbotMgr::AddRandomBots: the order in which these characters (levels, guids, already shuffled) log
+// in on a self-found realm: the leveling bands below their floor first (AiPlayerbot.CoaWorld.Population). Empty:
+// keep the order (off, or not a self-found realm).
+std::vector<std::size_t> CoaWorldPopulationLoginOrder(std::vector<uint32> const& levels,
+                                                      std::vector<uint32> const& guids);
 
 #endif
